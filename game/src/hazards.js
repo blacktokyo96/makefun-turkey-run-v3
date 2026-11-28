@@ -176,7 +176,7 @@ export function buildHazards(scene, world) {
     k.rotation.z = Math.PI / 2;
     k.position.set(x, 1.7, z);
     h.group.add(k);
-    h.sliders.push({ mesh: k, x, t: i * 1.3, period: 2.4 });
+    h.sliders.push({ mesh: k, x, t: i * 1.3, period: 3.2 });
   });
 
   return h;

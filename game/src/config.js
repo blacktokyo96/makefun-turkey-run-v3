@@ -8,10 +8,10 @@ export const TRACK = {
 };
 
 export const STAGES = [
-  { name: 'PUMPKIN PATCH', short: 'PATCH', x0: 0, x1: 400, farmerSpeed: 7.4, knifeEvery: 5.0, ground: 0xc97b2d, sky: 0xf6c98a },
-  { name: 'RED BARN', short: 'BARN', x0: 400, x1: 800, farmerSpeed: 7.8, knifeEvery: 4.4, ground: 0xb0703a, sky: 0xf2b27a },
-  { name: 'GRIMSBY KITCHEN', short: 'KITCHEN', x0: 800, x1: 1200, farmerSpeed: 8.2, knifeEvery: 3.8, ground: 0x8a5a34, sky: 0xe89a5a },
-  { name: 'DINING HALL', short: 'DINING', x0: 1200, x1: 1600, farmerSpeed: 8.6, knifeEvery: 3.2, ground: 0x6e3f2e, sky: 0xd97e4a },
+  { name: 'PUMPKIN PATCH', short: 'PATCH', x0: 0, x1: 400, farmerSpeed: 7.9, knifeEvery: 5.0, ground: 0xc97b2d, sky: 0xf6c98a },
+  { name: 'RED BARN', short: 'BARN', x0: 400, x1: 800, farmerSpeed: 8.25, knifeEvery: 4.4, ground: 0xb0703a, sky: 0xf2b27a },
+  { name: 'GRIMSBY KITCHEN', short: 'KITCHEN', x0: 800, x1: 1200, farmerSpeed: 8.5, knifeEvery: 3.8, ground: 0x8a5a34, sky: 0xe89a5a },
+  { name: 'DINING HALL', short: 'DINING', x0: 1200, x1: 1600, farmerSpeed: 8.75, knifeEvery: 3.2, ground: 0x6e3f2e, sky: 0xd97e4a },
 ];
 
 export const TUNING = {
@@ -29,7 +29,7 @@ export const TUNING = {
   lungeGap: 4.0,
   lungeSpeed: 12.0,
   lungeTime: 0.6,
-  knifeSpeed: 22,
+  knifeSpeed: 19,
   cornScore: 20,
   wishboneScore: 500,
   shaveScore: 700,

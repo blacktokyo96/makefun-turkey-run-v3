@@ -59,15 +59,14 @@ export function createFarmer() {
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.42, 12), straw);
   crown.position.set(0.1, 3.3, 0);
   g.add(crown);
-  // Arms: right arm raises the knife when lunging.
+  // Arms: left arm raises the knife when lunging.
   const armGeo = new THREE.BoxGeometry(0.34, 1.05, 0.34);
   const armL = new THREE.Mesh(armGeo, shirt);
   armL.position.set(0, 1.75, 0.68);
   const armR = new THREE.Mesh(armGeo, shirt);
   armR.position.set(0.1, 1.75, -0.68);
   g.add(armL, armR);
-  // Carving knife in the left hand: smooth blade, sharp pointed tip.
-  // (Left hand = the camera side during the chase, so the knife always reads.)
+  // Carving knife in the left hand, parented to the arm so it rises with it.
   const knife = new THREE.Group();
   const bladeShape = new THREE.Shape();
   bladeShape.moveTo(0, 0);
@@ -85,8 +84,9 @@ export function createFarmer() {
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.34, 0.09), new THREE.MeshLambertMaterial({ color: 0x2b1c10 }));
   handle.position.set(-0.05, 0, 0.1);
   knife.add(handle);
-  knife.position.set(0.15, 1.25, 0.68);
-  g.add(knife);
+  knife.position.set(0.15, -0.55, 0);
+  knife.rotation.z = 0.5;
+  armL.add(knife);
   // Blob shadow.
   const shadow = new THREE.Mesh(
     new THREE.CircleGeometry(0.85, 20),

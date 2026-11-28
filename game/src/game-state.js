@@ -26,7 +26,7 @@ export function createSession() {
     prompt: null,
     tally: null,
     events: [],
-    throwTimer: 3.0,
+    throwTimer: 6.0,
   };
 }
 
@@ -47,7 +47,7 @@ export function resetRun(s, ctx) {
   s.lives = TUNING.lives;
   s.toast = null; s.toastTimer = 0; s.flash = null; s.flashTimer = 0;
   s.prompt = null; s.tally = null; s.events = [];
-  s.throwTimer = 3.0;
+  s.throwTimer = 6.0;
   s.events.push({ type: 'start' });
 }
 
@@ -68,7 +68,7 @@ function computeScore(s) {
 function finishRun(s, escaped) {
   s.mode = escaped ? 'escaped' : 'caught';
   const run = computeScore(s);
-  const timeBonus = escaped ? Math.max(0, 600 - Math.floor(s.runTime * 5)) : 0;
+  const timeBonus = escaped ? Math.max(0, 1200 - Math.floor(s.runTime * 5)) : 0;
   const featherBonus = escaped ? s.lives * TUNING.featherBonus : 0;
   const escape = escaped ? TUNING.escapeBonus : 0;
   s.tally = {
@@ -256,8 +256,8 @@ export function updateSession(s, input, dt, ctx) {
     return;
   }
 
-  // Hazards.
-  ctx.updateHazards(p, dt, (ev) => handleHazardEvent(s, ev));
+  // Hazards. (hazards.js emits (type, data); fold them into one event object here.)
+  ctx.updateHazards(p, dt, (type, data) => handleHazardEvent(s, { type, ...data }));
 
   // Escape.
   if (p.x >= TRACK.escapeX) {
