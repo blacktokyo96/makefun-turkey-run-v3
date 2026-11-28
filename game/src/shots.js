@@ -59,15 +59,19 @@ export function applyShot(game, name) {
   game.shotExtras = [];
 
   if (name === 'cover') {
-    // Dining-hall climax by the final oven: Pip mid-dodge facing the camera,
-    // Grimsby lunging, a huge knife on a red stripe, the oven blasting.
+    // Dining-hall climax, Pip-POV: the camera sits low and close beside Pip,
+    // looking forward down the table — Pip is the biggest figure in frame,
+    // Grimsby chases from behind-side with his knife, the oven blasts ahead.
+    // (v3's camera sat behind the farmer, so at thumbnail size the farmer
+    // read as the player. v4 puts Pip between the camera and the farmer.)
     setRunState(game, {
       x: 1540, y: 1.15, z: 0, lane: 1, score: 4880, combo: 4, lives: 3,
       toast: 'CLOSE SHAVE! +700', toastColor: '#ffcf3d',
-      farmerX: 1536.4, farmerZ: 0.6, farmerArm: -2.6, farmerRot: 0.3,
+      farmerX: 1535.5, farmerZ: -2.0, farmerArm: -2.6, farmerRot: 0.35,
       turkeyRot: 2.4,
-      cam: [1530, 4.0, 8.5], look: [1543, 2.8, 0],
+      cam: [1535, 4.8, 10], look: [1543, 3.5, -0.8],
     });
+    game.turkey.scale.setScalar(1.15);
     // One huge thrown knife frozen mid-air on a red telegraph stripe.
     const knife = game.hazards.thrown[0];
     knife.active = true;
@@ -100,31 +104,50 @@ export function applyShot(game, name) {
   }
 
   if (name === 'title') {
-    // Dangerous title: Grimsby mid-lunge with knife, Pip braced to run, farm behind.
+    // Live 3D title (the painted backdrop is gone): side-profile chase in the
+    // pumpkin patch — Pip large in profile fleeing right, face 3/4 to camera,
+    // Grimsby 5 m behind mid-lunge with his knife raised, a huge carving knife
+    // frozen mid-air ahead of Pip. Camera low and close, farm behind.
     s.mode = 'title';
     s.time = 0;
-    s.player.x = 29; s.player.z = -2.6;
-    game.turkey.position.set(29, 0, -2.6);
-    game.turkey.rotation.y = 0.6;
-    game.farmer.position.set(16, 0, 2.8);
-    game.farmer.rotation.y = -0.9;
+    s.player.x = 34; s.player.z = -0.5;
+    game.turkey.position.set(34, 0, -0.5);
+    game.turkey.rotation.y = -0.4;
+    game.turkey.scale.setScalar(1.15);
+    game.farmer.position.set(24.5, 0, -0.5);
+    game.farmer.rotation.y = 0.15;
     game.farmer.userData.armL.rotation.x = -2.6;
-    game.camera.position.set(8, 3.8, 12.5);
-    game.camera.lookAt(24, 1.8, 0);
+    game.camera.position.set(26, 4.5, 9.5);
+    game.camera.lookAt(30, 3.5, -0.5);
+    // A huge thrown knife frozen mid-air ahead of Pip, on a red telegraph stripe.
+    const tknife = game.hazards.thrown[0];
+    tknife.active = true;
+    tknife.mesh.visible = true;
+    tknife.mesh.position.set(35.5, 1.6, 0.6);
+    tknife.mesh.rotation.set(0.2, 1.1, -0.9);
+    tknife.mesh.scale.setScalar(1.4);
+    const tstripe = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 2.0),
+      new THREE.MeshBasicMaterial({ color: 0xff2211, transparent: true, opacity: 0.4, side: THREE.DoubleSide })
+    );
+    tstripe.rotation.x = -Math.PI / 2;
+    tstripe.position.set(33, 0.12, -0.5);
+    game.scene.add(tstripe);
+    game.shotExtras.push(tstripe);
     return 'title';
   }
 
   if (name === 'stealth') {
     // Barn hide: Pip peeking over the hay bale, Grimsby SEARCHING with a vision cone.
     setRunState(game, {
-      x: 558, y: 0, z: 2.6, lane: 1, hidden: true, score: 3120, combo: 2, lives: 3,
+      x: 556, y: 0, z: 0.9, lane: 1, hidden: true, score: 3120, combo: 2, lives: 3,
       flash: 'HIDDEN', flashColor: '#7ddc4a',
       prompt: '[E]  SNEAK — WAIT FOR THE SEARCH TO PASS',
-      farmerX: 551.5, farmerZ: 0.4, farmerArm: -0.4,
+      farmerX: 550, farmerZ: 0.4, farmerArm: -0.4,
       turkeyRot: 0.5,
-      cam: [549, 3.0, 8.0], look: [558, 1.2, 0.6],
+      cam: [554, 3.0, 8.0], look: [554, 1.2, 0.5],
     });
-    game.turkey.scale.y = 0.62;
+    game.turkey.scale.set(1.15, 0.85, 1.15);
     s.farmerAI.mode = 'search';
     s.farmerAI.searchTimer = 2.0;
     // Vision cone: translucent yellow wedge from Grimsby toward the bale.
@@ -154,13 +177,14 @@ export function applyShot(game, name) {
     s.lives = 3;
     s.tally = { run: 4880, escape: 2000, feathers: 3, featherBonus: 1500, timeBonus: 180, total: 8560 };
     s.score = 8560;
-    game.turkey.position.set(1612, 0, -7);
+    game.turkey.position.set(1610, 0, -7);
     game.turkey.rotation.y = -0.4;
-    game.farmer.position.set(1618, 0, 6.5);
+    game.turkey.scale.setScalar(1.15);
+    game.farmer.position.set(1617, 0, 1.5);
     game.farmer.rotation.y = Math.PI;
     game.farmer.userData.armL.rotation.x = -2.4;
-    game.camera.position.set(1604, 3.6, 10.5);
-    game.camera.lookAt(1614, 1.7, 0);
+    game.camera.position.set(1605, 3.6, 3.0);
+    game.camera.lookAt(1613, 1.5, -3);
     game.endShift = 130;
     seedConfetti(game, 1612, 1.5, -5, 4242);
     return 'escaped';

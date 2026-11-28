@@ -1,4 +1,4 @@
-# Wishbone Getaway v3 — Pip vs Grimsby
+# Wishbone Getaway v4 — Pip vs Grimsby
 
 [![make.fun · turkey-run-game-01](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)
 [![rank](https://make.fun/badge/turkey-run-game-01/blacktokyo96/makefun-turkey-run-v3/rank.svg)](https://make.fun/bounty/turkey-run-game-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=turkey-run-game-01)

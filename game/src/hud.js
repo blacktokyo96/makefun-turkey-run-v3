@@ -34,17 +34,25 @@ export function createHUD(canvas) {
     ctx.fillStyle = color;
     ctx.fillText(str, x, y);
   }
+  // A feather, not a corn kernel: cream vane, dark shaft down the middle,
+  // red-brown tip. Gold-only ovals read as corn at thumbnail size.
   function feather(x, y, s, lost) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(-0.5);
-    ctx.fillStyle = lost ? 'rgba(120, 90, 60, 0.35)' : '#e8b64c';
+    ctx.fillStyle = lost ? 'rgba(150, 130, 95, 0.35)' : '#f5e6c8';
     ctx.beginPath();
-    ctx.ellipse(0, 0, s * 0.32, s * 0.62, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, s * 0.30, s * 0.62, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = lost ? 'rgba(90, 70, 40, 0.4)' : '#8a5a2b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.55);
+    ctx.lineTo(0, s * 0.62);
+    ctx.stroke();
     ctx.fillStyle = lost ? 'rgba(90, 60, 30, 0.35)' : '#c22e1e';
     ctx.beginPath();
-    ctx.ellipse(0, -s * 0.2, s * 0.14, s * 0.3, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -s * 0.42, s * 0.15, s * 0.26, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -121,9 +129,8 @@ export function createHUD(canvas) {
   }
 
   function drawTitle(view) {
-    // Softened dim: the painted chase art is bright enough that the yellow/white
-    // title text reads over it without the old heavy veil.
-    ctx.fillStyle = 'rgba(20, 8, 20, 0.18)';
+    // Light dim: the live 3D title scene stays readable under the text.
+    ctx.fillStyle = 'rgba(20, 8, 20, 0.25)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     const cx = canvas.width / 2;
     text('WISHBONE', cx, canvas.height * 0.22, 84, '#ffcf3d', 'center');

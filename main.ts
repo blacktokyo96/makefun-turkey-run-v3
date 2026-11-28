@@ -1,4 +1,4 @@
-// Wishbone Getaway v3 entry program: copies game/ and screenshots/ into the output dir and writes dossier.json.
+// Wishbone Getaway v4 entry program: copies game/ and screenshots/ into the output dir and writes dossier.json.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
