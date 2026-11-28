@@ -1,0 +1,8 @@
+kit/
+competition.json
+requirements.json
+muse-usage.jsonl
+submit-log.md
+transcripts*.tar.gz
+.dossier-out/
+.DS_Store
