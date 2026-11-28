@@ -121,7 +121,9 @@ export function createHUD(canvas) {
   }
 
   function drawTitle(view) {
-    ctx.fillStyle = 'rgba(20, 8, 20, 0.35)';
+    // Softened dim: the painted chase art is bright enough that the yellow/white
+    // title text reads over it without the old heavy veil.
+    ctx.fillStyle = 'rgba(20, 8, 20, 0.18)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     const cx = canvas.width / 2;
     text('WISHBONE', cx, canvas.height * 0.22, 84, '#ffcf3d', 'center');

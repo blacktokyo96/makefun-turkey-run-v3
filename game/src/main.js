@@ -10,6 +10,7 @@ import { createAudio } from './audio.js';
 import { createHUD } from './hud.js';
 import { createSession, updateSession, hudView, handleHazardEvent } from './game-state.js';
 import { applyShot } from './shots.js';
+import { createTitleArt } from './title-art.js';
 
 const params = new URLSearchParams(window.location.search);
 const shotName = params.get('shot');
@@ -23,6 +24,10 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 300);
 camera.position.set(-9, 4.6, 5.5);
 camera.lookAt(7, 1.2, 0);
+// The title backdrop is a child of the camera, so it renders only when the
+// camera itself is in the scene graph.
+const titleArt = createTitleArt(camera);
+scene.add(camera);
 
 const hemi = new THREE.HemisphereLight(0xfff2d8, 0x8a5a34, 1.15);
 scene.add(hemi);
@@ -127,6 +132,16 @@ function animate() {
   const dt = Math.min(0.05, clock.getDelta());
   frames += 1;
 
+  // Title mode shows the painted chase art full-bleed: the live low-poly figures
+  // and the world would double up with the painted farmer and turkey, so they
+  // hide until the run starts.
+  const isTitle = session.mode === 'title';
+  titleArt.setVisible(isTitle);
+  turkey.visible = !isTitle;
+  farmer.visible = !isTitle;
+  world.group.visible = !isTitle;
+  hazards.group.visible = !isTitle;
+
   if (shotName) {
     if (!shotApplied) {
       const ok = applyShot(game, shotName);
@@ -137,11 +152,16 @@ function animate() {
       syncMeshes();
       hud.draw(hudView(session, { lite: game.liteHUD, endShift: game.endShift }));
       renderer.render(scene, camera);
-      if (frames > 8) window.__shotReady = true;
+      // The title shot must wait for the painted backdrop to load, or the
+      // capture would be an empty frame; the frame cap keeps a failed load
+      // from hanging the shot forever.
+      const artReady = shotName !== 'title' || titleArt.loaded || frames > 120;
+      if (frames > 8 && artReady) window.__shotReady = true;
       return;
     }
     renderer.render(scene, camera);
-    if (frames > 8) window.__shotReady = true;
+    const artReady = shotName !== 'title' || titleArt.loaded || frames > 120;
+    if (frames > 8 && artReady) window.__shotReady = true;
     return;
   }
 
@@ -166,5 +186,6 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  titleArt.fit();
 });
 animate();
